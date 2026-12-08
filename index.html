@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Usted, Madre Mía 🌹🌙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #190612 0%, #07050d 58%, #020204 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .top-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 600px;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 15px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffd6e2;
+      background: rgba(190, 20, 58, 0.28);
+      border: 1px solid rgba(255, 130, 160, 0.48);
+      box-shadow: 0 0 18px rgba(235, 35, 80, 0.38);
+      margin-bottom: 6px;
+    }
+
+    .neon-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 7.4vw, 3.45rem);
+      line-height: 1.08;
+      color: #fff7fa;
+      text-shadow:
+        0 0 10px rgba(255, 75, 115, 0.95),
+        0 0 24px rgba(220, 20, 60, 0.85),
+        0 0 46px rgba(255, 195, 210, 0.45);
+      animation: madreGlow 3.4s ease-in-out infinite alternate;
+    }
+
+    .subtitle-hint {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.4px;
+      color: rgba(255, 232, 238, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    @keyframes madreGlow {
+      from {
+        text-shadow:
+          0 0 8px rgba(255, 75, 115, 0.82),
+          0 0 20px rgba(210, 20, 55, 0.68),
+          0 0 36px rgba(255, 180, 195, 0.35);
+      }
+      to {
+        text-shadow:
+          0 0 14px rgba(255, 115, 150, 1),
+          0 0 32px rgba(245, 35, 78, 0.92),
+          0 0 56px rgba(255, 220, 230, 0.65);
+      }
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      width: 92%;
+    }
+
+    .open-letter-btn {
+      background: linear-gradient(135deg, rgba(195, 22, 60, 0.6), rgba(95, 12, 42, 0.76));
+      border: 1px solid rgba(255, 155, 180, 0.68);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(235, 35, 80, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-letter-btn:active {
+      transform: scale(0.96);
+    }
+
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 1, 6, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .letter-overlay.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 445px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(48, 10, 24, 0.98), rgba(14, 10, 24, 0.99));
+      border: 1px solid rgba(255, 145, 172, 0.48);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.92), 0 0 40px rgba(235, 35, 80, 0.3);
+    }
+
+    .letter-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #ffa3b9;
+      margin-bottom: 12px;
+    }
+
+    .letter-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.58;
+      color: #fff4f7;
+      margin-bottom: 13px;
+    }
+
+    .letter-highlight {
+      color: #ffc7d6;
+      font-style: italic;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem;
+      color: #ffb8ca;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #c9184a, #ff4d6d);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(201, 24, 74, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <header class="top-header">
+    <div class="badge-pill">🌹 Con Todo Mi Amor • Madre Mía 🌙</div>
+    <h1 class="neon-title">Para Usted, Madre Mía</h1>
+    <p class="subtitle-hint">Mueve la Luna con tu dedo • Acerca o aleja • Toca la Luna para leer su carta</p>
+  </header>
+
+  <div class="bottom-bar">
+    <button class="open-letter-btn" id="openLetterBtn">🌹 Leer carta para madre mía</button>
+  </div>
+
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-card">
+      <h2>Para usted, madre mía 🌹🌙</h2>
+      <p>
+        Madre mía, <span class="letter-highlight">gracias por cada sacrificio silencioso, por cada palabra que me da fuerza</span> y por ser el refugio más bonito donde siempre quiero volver.
+      </p>
+      <p>
+        A veces las palabras se quedan cortas frente a todo lo que usted significa en mi vida. Usted es ejemplo, ternura, fortaleza y un amor que no tiene medida. Si hoy le regalo estas rosas rojas bajo la luna es porque quiero que sienta lo inmensamente agradecido y orgulloso que estoy de llamarla mamá.
+      </p>
+      <p>
+        Que Dios le regale mucha salud, paz, alegría y muchísimos años más para seguir cuidándola y queriéndola como usted se merece.
+      </p>
+      <div class="letter-sign">La amo con todo mi corazón, su hijo 🌹✨</div>
+      <button class="close-btn" id="closeLetterBtn">Volver a la Luna</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      54,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 7.2, 22.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.minDistance = 7;
+    controls.maxDistance = 42;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.48;
+
+    // Iluminación
+    const ambientLight = new THREE.AmbientLight(0xffd6e0, 0.85);
+    scene.add(ambientLight);
+
+    const moonKeyLight = new THREE.DirectionalLight(0xfff7fa, 2.5);
+    moonKeyLight.position.set(16, 14, 18);
+    scene.add(moonKeyLight);
+
+    const roseRimLight = new THREE.PointLight(0xff2a55, 2.8, 55);
+    roseRimLight.position.set(-14, -5, -12);
+    scene.add(roseRimLight);
+
+    // 1. Cielo estrellado
+    function createStars() {
+      const starCount = 3000;
+      const positions = new Float32Array(starCount * 3);
+      const colors = new Float32Array(starCount * 3);
+
+      for (let i = 0; i < starCount; i++) {
+        const r = 65 + Math.random() * 150;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi);
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+        const pick = Math.random();
+        const c = new THREE.Color();
+        if (pick < 0.65) c.setHex(0xffffff);
+        else if (pick < 0.86) c.setHex(0xffe0e9);
+        else c.setHex(0xff8fa3);
+
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.44,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.94
+      });
+
+      const stars = new THREE.Points(geo, mat);
+      scene.add(stars);
+      return stars;
+    }
+
+    const stars = createStars();
+
+    // 2. Luna 3D con textura detallada y halo luminoso
+    function createMoonTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      const baseGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      baseGrad.addColorStop(0, '#f4eff6');
+      baseGrad.addColorStop(0.5, '#dcd4e3');
+      baseGrad.addColorStop(1, '#c5bacf');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 45; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const rx = 30 + Math.random() * 110;
+        const ry = 18 + Math.random() * 65;
+        ctx.fillStyle = `rgba(120, 110, 132, ${0.07 + Math.random() * 0.12})`;
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < 160; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const r = 3 + Math.random() * 18;
+
+        ctx.fillStyle = `rgba(95, 86, 108, ${0.14 + Math.random() * 0.18})`;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(255, 250, 255, ${0.22 + Math.random() * 0.25})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(x - 0.8, y - 0.8, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const moonSystem = new THREE.Group();
+    scene.add(moonSystem);
+
+    const moonGeo = new THREE.SphereGeometry(3.15, 64, 64);
+    const moonMat = new THREE.MeshStandardMaterial({
+      map: createMoonTexture(),
+      roughness: 0.86,
+      metalness: 0.04
+    });
+    const moonMesh = new THREE.Mesh(moonGeo, moonMat);
+    moonSystem.add(moonMesh);
+
+    const haloGeo = new THREE.SphereGeometry(3.52, 64, 64);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0xffb3c6,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.BackSide
+    });
+    const haloMesh = new THREE.Mesh(haloGeo, haloMat);
+    moonSystem.add(haloMesh);
+
+    // 3. Órbita brillante de partículas rojas y rosadas
+    const orbitSystem = new THREE.Group();
+    orbitSystem.rotation.x = Math.PI * 0.34;
+    orbitSystem.rotation.z = -0.24;
+    scene.add(orbitSystem);
+
+    const particleCount = 6200;
+    const pPositions = new Float32Array(particleCount * 3);
+    const pColors = new Float32Array(particleCount * 3);
+    const ringColors = [0xff2a55, 0xff758f, 0xffb3c1, 0xffe5ec, 0xffccd5];
+
+    for (let i = 0; i < particleCount; i++) {
+      const radius = 4.7 + Math.random() * 7.2;
+      const angle = Math.random() * Math.PI * 2;
+      const ySpread = (Math.random() - 0.5) * 0.42;
+
+      pPositions[i * 3] = Math.cos(angle) * radius;
+      pPositions[i * 3 + 1] = ySpread;
+      pPositions[i * 3 + 2] = Math.sin(angle) * radius;
+
+      const col = new THREE.Color(ringColors[Math.floor(Math.random() * ringColors.length)]);
+      pColors[i * 3] = col.r;
+      pColors[i * 3 + 1] = col.g;
+      pColors[i * 3 + 2] = col.b;
+    }
+
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+
+    const pMat = new THREE.PointsMaterial({
+      size: 0.14,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const ringPoints = new THREE.Points(pGeo, pMat);
+    orbitSystem.add(ringPoints);
+
+    // 4. Rosas rojas orbitando alrededor de la Luna
+    function createRedRoseTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 160;
+      canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+
+      ctx.shadowColor = 'rgba(255, 35, 80, 0.95)';
+      ctx.shadowBlur = 20;
+      ctx.font = '98px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌹', 80, 84);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const redRoseTex = createRedRoseTexture();
+    const orbitingItems = [];
+    const roseCount = 34;
+
+    for (let i = 0; i < roseCount; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: redRoseTex,
+        transparent: true,
+        opacity: 0.98
+      });
+      const sprite = new THREE.Sprite(mat);
+      const radius = 5.1 + Math.random() * 6.5;
+      const angle = (i / roseCount) * Math.PI * 2 + Math.random() * 0.3;
+      const yOffset = (Math.random() - 0.5) * 1.5;
+      const scale = 1.1 + Math.random() * 0.68;
+
+      sprite.position.set(
+        Math.cos(angle) * radius,
+        yOffset,
+        Math.sin(angle) * radius
+      );
+      sprite.scale.set(scale, scale, 1);
+
+      orbitSystem.add(sprite);
+      orbitingItems.push({
+        obj: sprite,
+        radius,
+        angle,
+        yOffset,
+        speed: (0.14 + Math.random() * 0.16) * (Math.random() > 0.5 ? 1 : -1)
+      });
+    }
+
+    // 5. Frases bonitas dedicadas a madre mía
+    const phrases = [
+      'Para usted, madre mía',
+      'Gracias por tanto amor y entrega',
+      'Mi ejemplo más grande en la vida',
+      'Siempre le deseo salud y paz',
+      'Su sonrisa ilumina mi camino',
+      'Qué orgullo ser su hijo',
+      'Hoy y siempre, le tengo todo mi amor',
+      'Usted vale más que cualquier tesoro',
+      'Que Dios la cuide y la bendiga siempre',
+      'Con todo mi cariño, madre mía'
+    ];
+
+    function createPhraseTexture(text) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 860;
+      canvas.height = 145;
+      const ctx = canvas.getContext('2d');
+
+      ctx.font = '700 49px "Dancing Script", cursive';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.shadowColor = 'rgba(255, 65, 110, 0.95)';
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = '#fff5f8';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    phrases.forEach((phrase, idx) => {
+      const mat = new THREE.SpriteMaterial({
+        map: createPhraseTexture(phrase),
+        transparent: true,
+        opacity: 0.97,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      const radius = 6.3 + (idx % 4) * 1.45;
+      const angle = (idx / phrases.length) * Math.PI * 2;
+      const yOffset = ((idx % 3) - 1) * 1.4;
+
+      sprite.position.set(
+        Math.cos(angle) * radius,
+        yOffset,
+        Math.sin(angle) * radius
+      );
+      sprite.scale.set(5.0, 0.94, 1);
+
+      orbitSystem.add(sprite);
+      orbitingItems.push({
+        obj: sprite,
+        radius,
+        angle,
+        yOffset,
+        speed: 0.1 + (idx % 3) * 0.025
+      });
+    });
+
+    // Interacción al tocar la Luna o el botón para abrir la carta
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const letterOverlay = document.getElementById('letterOverlay');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+    openLetterBtn.addEventListener('click', () => {
+      letterOverlay.classList.add('active');
+    });
+
+    closeLetterBtn.addEventListener('click', () => {
+      letterOverlay.classList.remove('active');
+    });
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) {
+        letterOverlay.classList.remove('active');
+      }
+    });
+
+    let pointerDownPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 8) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(moonMesh, false);
+      if (hits.length > 0) {
+        letterOverlay.classList.add('active');
+      }
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      moonMesh.rotation.y += dt * 0.22;
+      ringPoints.rotation.y += dt * 0.15;
+      stars.rotation.y += dt * 0.014;
+
+      const pulse = 1 + Math.sin(elapsed * 2.1) * 0.028;
+      haloMesh.scale.set(pulse, pulse, pulse);
+
+      for (const item of orbitingItems) {
+        item.angle += item.speed * dt;
+        item.obj.position.x = Math.cos(item.angle) * item.radius;
+        item.obj.position.z = Math.sin(item.angle) * item.radius;
+        item.obj.position.y = item.yOffset + Math.sin(elapsed * 1.85 + item.angle * 2) * 0.24;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
